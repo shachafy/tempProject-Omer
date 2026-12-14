@@ -1,20 +1,29 @@
 {
   "root": true,
-  "plugins": ["prettier"],
-  "extends": ["eslint:recommended", "plugin:prettier/recommended"],
-  "settings": {
-    "node": { "tryExtensions": [".js", ".json"] }
+  "env": {
+    "node": true,
+    "es2022": true
   },
+  "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaVersion": "latest",
     "sourceType": "module",
-    "allowImportExportEverywhere": true
+    "project": "./tsconfig.json"
   },
-  "env": {
-    "es6": true,
-    "node": true
-  },
+  "plugins": ["@typescript-eslint"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:@typescript-eslint/recommended-requiring-type-checking",
+    "prettier"
+  ],
+  "ignorePatterns": ["dist/", "node_modules/"],
   "rules": {
-    "no-console": "off"
+    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "@typescript-eslint/no-floating-promises": "error",
+    "@typescript-eslint/no-misused-promises": ["error", { "checksVoidReturn": { "arguments": false } }],
+    "no-console": "warn",
+    "eqeqeq": ["error", "always"],
+    "prefer-const": "error"
   }
 }

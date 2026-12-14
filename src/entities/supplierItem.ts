@@ -7,4 +7,4 @@ const supplierItemSchema = new Schema({
     price: { type: Number, required: true },
 });
 
-export const SupplierIterm = mongoose.model("SupplierItem", supplierItemSchema);
+export const SupplierItem = mongoose.model("SupplierItem", supplierItemSchema);
