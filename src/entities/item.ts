@@ -3,8 +3,8 @@ const { Schema } = mongoose;
 
 const itemSchema = new Schema(
     {
-        price: { type: Number, required: true },
-        stock: { type: Number, required: true, minimum: 0 },
+        price: { type: Number, required: true, min: 1 },
+        stock: { type: Number, required: true, min: 0 },
         category: { type: String, required: true },
         supplierItem: { type: mongoose.Schema.Types.ObjectId, ref: "SupplierItem", required: true },
     },
@@ -13,6 +13,6 @@ const itemSchema = new Schema(
     }
 );
 
-itemSchema.index({ name: 1, supplierItem: 1 }, { unique: true });
+itemSchema.index({ supplierItem: 1 }, { unique: true });
 
 export const Item = mongoose.model("Item", itemSchema);

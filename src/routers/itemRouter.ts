@@ -1,5 +1,6 @@
 import { Router } from "express";
 import logger from "../middlewares/logger";
+import { addItem } from "../controllers/itemController";
 
 const itemRouter = Router();
 

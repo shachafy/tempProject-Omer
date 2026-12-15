@@ -1,0 +1,3 @@
+POST: /supplier {name}
+POST: /supplier/:supplierName/item {name, price}
+POST: /item {supplierName, itemName, price, category, stock}

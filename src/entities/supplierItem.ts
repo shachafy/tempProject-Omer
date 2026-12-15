@@ -5,7 +5,7 @@ const supplierItemSchema = new Schema(
     {
         supplierID: { type: mongoose.Schema.Types.ObjectId, ref: "Supplier", required: true },
         name: { type: String, required: true },
-        price: { type: Number, required: true },
+        price: { type: Number, required: true, min: 1 },
     },
     {
         strict: "throw",

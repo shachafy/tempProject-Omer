@@ -1,14 +1,25 @@
+import { AppError } from "../helpers/errorHandler";
 import { createSupplierItem } from "../repositories/supplierItemRepository.js";
 import { createSupplier, findSupplierByName } from "../repositories/supplierRepository.js";
-
-export const addSupplier = async (supplier) => {
-    return await createSupplier(supplier);
-};
 
 export const getSupplierByName = async (name) => {
     return await findSupplierByName(name);
 };
 
-export const addItemToSupplier = async (supplierItem) => {
-    return await createSupplierItem(supplierItem);
+export const addSupplier = async (supplierData) => {
+    return await createSupplier(supplierData);
+};
+
+export const addItemToSupplier = async (supplierName: string, itemData) => {
+    const supplier = await findSupplierByName(supplierName);
+    if (!supplier) {
+        throw new AppError("Supplier not found", 404);
+    }
+
+    const newItem = {
+        ...itemData,
+        supplierID: supplier._id,
+    };
+
+    return await createSupplierItem(newItem);
 };

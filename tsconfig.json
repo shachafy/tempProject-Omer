@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "module": "CommonJS",
+    "module": "es2022",
     "allowJs": false,
     "sourceMap": true,
     "removeComments": true,
