@@ -5,10 +5,10 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "src/app.js",
+  "main": "app.ts",
   "scripts": {
-    "start": "node --watch src -e js,ts app.js",
-    "dev": "nodemon app.js"
+    "start": "tsx src/app.ts",
+    "dev": "nodemon --watch src -e js,ts --exec \"tsx src/app.ts\""
   },
   "devDependencies": {
     "eslint": "^10.13.0",
@@ -20,6 +20,7 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "mongoose": "^9.11.4",
+    "tsx": "^4.23.16",
     "winston": "^3.19.0"
   }
 }

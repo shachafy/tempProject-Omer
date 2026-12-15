@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { addItemToSupplier, addSupplier } from "../controllers/supplierController.js";
-import logger from "../middlewares/logger.js";
+import { addItemToSupplier, addSupplier } from "../controllers/supplierController";
+import logger from "../middlewares/logger";
 
 const supplierRouter = Router();
 

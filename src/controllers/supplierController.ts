@@ -1,9 +1,18 @@
-import logger from "../middlewares/logger.js";
+import logger from "../middlewares/logger";
 import {
     addItemToSupplier as addItemService,
     addSupplier as addSupplierService,
     getSupplierByName,
-} from "../services/supplierService.js";
+} from "../services/supplierService";
+
+const sendError = (res, error) => {
+    logger.error(error);
+    if (error instanceof Error) {
+        res.status(500).json({ message: `${error.message}` });
+    } else {
+        res.status(500).json({ message: `${error}` });
+    }
+};
 
 export const addSupplier = async (req, res) => {
     if (req.body) {
@@ -11,8 +20,7 @@ export const addSupplier = async (req, res) => {
             const supplier = await addSupplierService(req.body);
             res.status(201).send(supplier);
         } catch (error) {
-            res.status(500).json({ message: `${error.message}` });
-            logger.error(error);
+            sendError(res, error);
         }
     } else {
         res.status(400).json({ message: "Missing body" });
@@ -31,8 +39,7 @@ export const addItemToSupplier = async (req, res) => {
                 res.status(201).json(item);
             }
         } catch (error) {
-            res.status(500).json({ message: `${error.message}` });
-            logger.error(error);
+            sendError(res, error);
         }
     } else {
         res.status(400).json({ message: "Missing body" });
