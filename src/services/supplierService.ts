@@ -1,5 +1,5 @@
 import { AppError } from "../helpers/errorHandler";
-import { createSupplierItem } from "../repositories/supplierItemRepository.js";
+import { createSupplierItem, removeSupplierItem } from "../repositories/supplierItemRepository.js";
 import { createSupplier, findSupplierByName, removeSupplier } from "../repositories/supplierRepository.js";
 
 export const getSupplierByName = async (name) => {
@@ -26,4 +26,12 @@ export const addItemToSupplier = async (supplierName: string, itemData) => {
 
 export const deleteSupplier = async (supplierName) => {
     return await removeSupplier(supplierName);
+};
+
+export const deleteSupplierItem = async (supplierName, itemName) => {
+        const supplier = await findSupplierByName(supplierName);
+    if (!supplier) {
+        throw new AppError("Supplier not found", 404);
+    }
+    return await removeSupplierItem(supplier._id, itemName);
 };

@@ -9,5 +9,5 @@ export const findSupplierByName = async (name) => {
 };
 
 export const removeSupplier = async (supplierName) => {
-    return await Supplier.findOneAndDelete({ name: supplierName }).lean();
+    return await Supplier.findOneAndDelete({ name: supplierName });
 };

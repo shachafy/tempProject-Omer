@@ -3,6 +3,7 @@ import {
     addItemToSupplier as addItemService,
     addSupplier as addSupplierService,
     deleteSupplier as deleteSupplierService,
+    deleteSupplierItem as deleteSupplierItemService
 } from "../services/supplierService.js";
 
 export const addSupplier = async (req, res) => {
@@ -21,6 +22,15 @@ export const addSupplier = async (req, res) => {
 export const deleteSupplier = async (req, res) => {
     try {
         await deleteSupplierService(req.params.supplierName);
+        return res.status(200);
+    } catch (error) {
+        return sendError(res, error);
+    }
+};
+
+export const deleteSupplierItem = async (req, res) => {
+    try {
+        await deleteSupplierItemService(req.params.supplierName, req.params.itemName);
         return res.status(200);
     } catch (error) {
         return sendError(res, error);

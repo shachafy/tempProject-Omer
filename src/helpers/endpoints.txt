@@ -1,3 +1,5 @@
 POST: /supplier {name}
+DELETE: /supplier {}
 POST: /supplier/:supplierName/item {name, price}
+DELETE /supplier/:supplierName/item/:itemName {}
 POST: /item {supplierName, itemName, price, category, stock}

@@ -7,3 +7,7 @@ export const findSupplierItemByName = async (supplierID, name) => {
 export const createSupplierItem = async (supplierItem) => {
     return await SupplierItem.create(supplierItem);
 };
+
+export const removeSupplierItem = async (supplierId, itemName) => {
+    return await SupplierItem.findOneAndDelete({ name: itemName, supplierID: supplierId });
+};
