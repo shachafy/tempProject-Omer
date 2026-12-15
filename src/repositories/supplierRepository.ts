@@ -7,3 +7,7 @@ export const createSupplier = async (supplier) => {
 export const findSupplierByName = async (name) => {
     return await Supplier.findOne({ name }).lean();
 };
+
+export const removeSupplier = async (supplierName) => {
+    return await Supplier.findOneAndDelete({ name: supplierName }).lean();
+};

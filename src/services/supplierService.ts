@@ -1,6 +1,6 @@
 import { AppError } from "../helpers/errorHandler";
 import { createSupplierItem } from "../repositories/supplierItemRepository.js";
-import { createSupplier, findSupplierByName } from "../repositories/supplierRepository.js";
+import { createSupplier, findSupplierByName, removeSupplier } from "../repositories/supplierRepository.js";
 
 export const getSupplierByName = async (name) => {
     return await findSupplierByName(name);
@@ -22,4 +22,8 @@ export const addItemToSupplier = async (supplierName: string, itemData) => {
     };
 
     return await createSupplierItem(newItem);
+};
+
+export const deleteSupplier = async (supplierName) => {
+    return await removeSupplier(supplierName);
 };
