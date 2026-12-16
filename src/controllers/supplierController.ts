@@ -2,8 +2,9 @@ import { sendError } from "../helpers/errorHandler.js";
 import {
     addItemToSupplier as addItemService,
     addSupplier as addSupplierService,
+    deleteSupplierItem as deleteSupplierItemService,
     deleteSupplier as deleteSupplierService,
-    deleteSupplierItem as deleteSupplierItemService
+    updateSupplier as updateSupplierService,
 } from "../services/supplierService.js";
 
 export const addSupplier = async (req, res) => {
@@ -23,6 +24,15 @@ export const deleteSupplier = async (req, res) => {
     try {
         await deleteSupplierService(req.params.supplierName);
         return res.status(200);
+    } catch (error) {
+        return sendError(res, error);
+    }
+};
+
+export const updateSupplier = async (req, res) => {
+    try {
+        const supplier = await updateSupplierService(req.params.supplierName, req.body.name);
+        return res.status(200).json(supplier);
     } catch (error) {
         return sendError(res, error);
     }

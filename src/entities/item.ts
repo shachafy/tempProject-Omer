@@ -3,10 +3,10 @@ const { Schema } = mongoose;
 
 const itemSchema = new Schema(
     {
-        price: { type: Number, required: true, min: 1 },
-        stock: { type: Number, required: true, min: 0 },
-        category: { type: String, required: true },
         supplierItem: { type: mongoose.Schema.Types.ObjectId, ref: "SupplierItem", required: true },
+        price: { type: Number, required: true, min: 1 },
+        category: { type: String, required: true },
+        stock: { type: Number, required: true, min: 0 },
     },
     {
         strict: "throw",
