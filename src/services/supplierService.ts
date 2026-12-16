@@ -1,65 +1,41 @@
 import { AppError } from "../helpers/errorHandler";
 import {
-    createSupplierItem,
-    removeSupplierItem,
-    updateSupplierItem as updateSupplierItemRepository,
-} from "../repositories/supplierItemRepository.js";
-import {
-    createSupplier,
+    addItemToSupplier as addItemToSupplierRepository,
+    addSupplier as addSupplierRepository,
     findSupplierByName,
-    removeSupplier,
+    removeSupplierItem as removeSupplierItemRepository,
+    removeSupplier as removeSupplierRepository,
+    updateSupplierItem as updateSupplierItemRepository,
     updateSupplier as updateSupplierRepository,
 } from "../repositories/supplierRepository.js";
 
-export const getSupplierByName = async (name) => {
+export const getSupplierByName = async (name: string) => {
     return await findSupplierByName(name);
 };
 
-export const addSupplier = async (supplierData) => {
-    return await createSupplier(supplierData);
+export const addSupplier = async (supplierData: JSON) => {
+    return await addSupplierRepository(supplierData);
 };
 
-export const addItemToSupplier = async (supplierName: string, itemData) => {
-    const supplier = await findSupplierByName(supplierName);
-    if (!supplier) {
-        throw new AppError("Supplier not found", 404);
+export const updateSupplier = async (name: string, supplierData: JSON) => {
+    if (!supplierData) {
+        throw new AppError("No data to update", 400);
     }
-
-    const newItem = {
-        ...itemData,
-        supplierID: supplier._id,
-    };
-
-    return await createSupplierItem(newItem);
+    return await updateSupplierRepository(name, supplierData);
 };
 
-export const deleteSupplier = async (supplierName) => {
-    return await removeSupplier(supplierName);
+export const removeSupplier = async (supplierName: string) => {
+    return await removeSupplierRepository(supplierName);
 };
 
-export const updateSupplier = async (name, newName) => {
-    if (!newName) {
-        throw new AppError("Missing name value", 400);
-    }
-    return await updateSupplierRepository(name, newName);
+export const addItemToSupplier = async (supplierName: string, itemData: JSON) => {
+    return await addItemToSupplierRepository(supplierName, itemData);
 };
 
-export const deleteSupplierItem = async (supplierName, itemName) => {
-    const supplier = await findSupplierByName(supplierName);
-    if (!supplier) {
-        throw new AppError("Supplier not found", 404);
-    }
-    return await removeSupplierItem(supplier._id, itemName);
+export const updateSupplierItem = async (supplierName: string, itemName: string, itemData: JSON) => {
+    return await updateSupplierItemRepository(supplierName, itemName, itemData);
 };
 
-export const updateSupplierItem = async (supplierName, itemName, itemData) => {
-    const supplier = await getSupplierByName(supplierName);
-    if (!supplier) {
-        throw new AppError("Supplier not found", 404);
-    }
-    const newItem = {
-        ...itemData,
-        supplierID: supplier._id,
-    };
-    return await updateSupplierItemRepository(itemName, itemData);
+export const removeSupplierItem = async (supplierName: string, itemName: string) => {
+    return await removeSupplierItemRepository(supplierName, itemName);
 };

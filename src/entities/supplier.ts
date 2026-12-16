@@ -1,25 +1,34 @@
 import mongoose from "mongoose";
-import { SupplierItem } from "./supplierItem";
 import { AppError } from "../helpers/errorHandler";
+import { Item } from "./item";
 const { Schema } = mongoose;
 
-const supplierSchema = new Schema(
-    {
-        name: {
-            type: String,
-            required: [true, "Name is required"],
-            minLength: [3, "Name must be at least 3 characters"],
-            unique: true,
-        },
+const supplierItemSchema = new Schema({
+    itemName: { type: String, required: [true, "Item name is required"], trim: true },
+    supplierPrice: {
+        type: Number,
+        required: [true, "Item price is required"],
+        min: [0, "Item price cannot be negative"],
     },
-    {
-        strict: "throw",
-    }
-);
+});
+
+const supplierSchema = new Schema({
+    name: {
+        type: String,
+        required: [true, "Supplier ame is required"],
+        minLength: [3, "Supplier name must be at least 3 characters"],
+        trim: true,
+        unique: true,
+    },
+    items: {
+        type: [supplierItemSchema],
+        default: [],
+    },
+});
 
 supplierSchema.post("findOneAndDelete", async function (doc) {
     if (doc) {
-        await SupplierItem.deleteMany({ supplierID: doc._id }).exec();
+        await Item.deleteMany({ supplierID: doc._id }).exec();
     } else {
         throw new AppError("Supplier not found", 404);
     }

@@ -1,11 +1,11 @@
 import { sendError } from "../helpers/errorHandler.js";
 import {
-    addItemToSupplier as addItemService,
+    addItemToSupplier as addItemToSupplierService,
     addSupplier as addSupplierService,
-    deleteSupplierItem as deleteSupplierItemService,
-    deleteSupplier as deleteSupplierService,
+    removeSupplierItem as removeItemFromSupplierService,
+    removeSupplier as removeSupplierService,
+    updateSupplierItem as updateSupplierItemService,
     updateSupplier as updateSupplierService,
-    updateSupplierItem as updateSupplierItemService
 } from "../services/supplierService.js";
 
 export const addSupplier = async (req, res) => {
@@ -21,18 +21,18 @@ export const addSupplier = async (req, res) => {
     }
 };
 
-export const deleteSupplier = async (req, res) => {
+export const updateSupplier = async (req, res) => {
     try {
-        await deleteSupplierService(req.params.supplierName);
-        return res.status(200);
+        const supplier = await updateSupplierService(req.params.supplierName, req.body);
+        return res.status(200).json(supplier);
     } catch (error) {
         return sendError(res, error);
     }
 };
 
-export const updateSupplier = async (req, res) => {
+export const removeSupplier = async (req, res) => {
     try {
-        const supplier = await updateSupplierService(req.params.supplierName, req.body.name);
+        const supplier = await removeSupplierService(req.params.supplierName);
         return res.status(200).json(supplier);
     } catch (error) {
         return sendError(res, error);
@@ -45,7 +45,7 @@ export const addItemToSupplier = async (req, res) => {
     }
 
     try {
-        const item = await addItemService(req.params.supplierName, req.body);
+        const item = await addItemToSupplierService(req.params.supplierName, req.body);
         return res.status(201).json(item);
     } catch (error) {
         return sendError(res, error);
@@ -53,18 +53,18 @@ export const addItemToSupplier = async (req, res) => {
 };
 
 export const updateSupplierItem = async (req, res) => {
-        try {
+    try {
         const supplierItem = await updateSupplierItemService(req.params.supplierName, req.params.itemName, req.body);
         return res.status(200).json(supplierItem);
     } catch (error) {
         return sendError(res, error);
     }
-}
+};
 
-export const deleteSupplierItem = async (req, res) => {
+export const removeItemFromSupplier = async (req, res) => {
     try {
-        await deleteSupplierItemService(req.params.supplierName, req.params.itemName);
-        return res.status(200);
+        const item = await removeItemFromSupplierService(req.params.supplierName, req.params.itemName);
+        return res.status(200).json(item);
     } catch (error) {
         return sendError(res, error);
     }
