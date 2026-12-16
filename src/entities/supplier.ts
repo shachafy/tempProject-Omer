@@ -23,6 +23,15 @@ const supplierSchema = new Schema({
     items: {
         type: [supplierItemSchema],
         default: [],
+        validate: {
+            validator: function (arr) {
+                if (this.isNew) {
+                    return arr.length === 0;
+                }
+                return true;
+            },
+            message: "The items array must be empty when creating a new document.",
+        },
     },
 });
 
