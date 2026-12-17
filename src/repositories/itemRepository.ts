@@ -1,9 +1,21 @@
-import { Item } from "../entities/item";
+import { Item as Items, joiItem, joiUpdateItem } from "../entities/item";
 
-export const createItem = async (item) => {
-    return await Item.create(item);
+export const findItemByName = async (supplierItem: string) => {
+    return await Items.findOne({ supplierItem: supplierItem });
 };
 
-export const updateItem = async (name, itemData) => {
-    return await Item.findOneAndUpdate({ name: name }, { $set: itemData });
+export const addItem = async (itemData: joiItem) => {
+    return await Items.create(itemData);
+};
+
+export const updateItem = async (supplierItem: string, itemData: joiUpdateItem) => {
+    return await Items.findOneAndUpdate(
+        { supplierItem: supplierItem },
+        { $set: itemData },
+        { returnDocument: "after" }
+    );
+};
+
+export const removeItem = async (supplierItem: string) => {
+    return await Items.findOneAndDelete({ supplierItem: supplierItem });
 };

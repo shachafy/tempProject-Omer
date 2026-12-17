@@ -5,8 +5,9 @@ export const findSupplierByName = async (supplierName: string) => {
     return await Supplier.findOne({ name: supplierName });
 };
 
-export const findSupplieItemByName = async (supplierName: string, itemName: string) => {
-    return await Supplier.findOne({ name: supplierName, "items.itemName": itemName });
+export const findSupplierItemByName = async (supplierName: string, itemName: string) => {
+    const supplier = await Supplier.findOne({ name: supplierName, "items.itemName": itemName }, { "items.$": 1 });
+    return supplier?.items[0] || null;
 };
 
 export const addSupplier = async (supplierData: joiUpdateSupplier) => {

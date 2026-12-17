@@ -9,10 +9,6 @@ import {
 } from "../services/supplierService.js";
 
 export const addSupplier = async (req, res) => {
-    if (!req.body) {
-        return res.status(400).json({ message: "Missing body" });
-    }
-
     try {
         const supplier = await addSupplierService(req.body);
         return res.status(201).json(supplier);
@@ -40,13 +36,9 @@ export const removeSupplier = async (req, res) => {
 };
 
 export const addItemToSupplier = async (req, res) => {
-    if (!req.body) {
-        return res.status(400).json({ message: "Missing body" });
-    }
-
     try {
-        const item = await addItemToSupplierService(req.params.supplierName, req.body);
-        return res.status(201).json(item);
+        const supplier = await addItemToSupplierService(req.params.supplierName, req.body);
+        return res.status(201).json(supplier);
     } catch (error) {
         return sendError(res, error);
     }
@@ -54,8 +46,8 @@ export const addItemToSupplier = async (req, res) => {
 
 export const updateSupplierItem = async (req, res) => {
     try {
-        const supplierItem = await updateSupplierItemService(req.params.supplierName, req.params.itemName, req.body);
-        return res.status(200).json(supplierItem);
+        const supplier = await updateSupplierItemService(req.params.supplierName, req.params.itemName, req.body);
+        return res.status(200).json(supplier);
     } catch (error) {
         return sendError(res, error);
     }

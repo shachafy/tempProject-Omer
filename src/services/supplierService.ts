@@ -3,8 +3,8 @@ import { AppError } from "../helpers/errorHandler.js";
 import {
     addItemToSupplier as addItemToSupplierRepository,
     addSupplier as addSupplierRepository,
-    findSupplieItemByName,
     findSupplierByName,
+    findSupplierItemByName,
     removeSupplierItem as removeSupplierItemRepository,
     removeSupplier as removeSupplierRepository,
     updateSupplierItem as updateSupplierItemRepository,
@@ -51,7 +51,7 @@ export const updateSupplierItem = async (supplierName: string, itemName: string,
         ])
     );
     if (itemData.itemName) {
-        const supplierItem = await findSupplieItemByName(supplierName, itemData.itemName);
+        const supplierItem = await findSupplierItemByName(supplierName, itemData.itemName);
         if (supplierItem) {
             throw new AppError(`Item ${itemData.itemName} already exists for supplier "${supplierName}`, 409);
         }
