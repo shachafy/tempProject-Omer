@@ -1,50 +1,56 @@
-import { Supplier } from "../entities/supplier";
+import { joiSupplierItem, joiUpdateSupplier, joiUpdateSupplierItem, Supplier } from "../entities/supplier";
 import { AppError } from "../helpers/errorHandler";
 
-export const findSupplierByName = async (supplierName) => {
+export const findSupplierByName = async (supplierName: string) => {
     return await Supplier.findOne({ name: supplierName });
 };
 
-export const addSupplier = async (supplier) => {
-    return await Supplier.create(supplier);
+export const findSupplieItemByName = async (supplierName: string, itemName: string) => {
+    return await Supplier.findOne({ name: supplierName, "items.itemName": itemName });
 };
 
-export const updateSupplier = async (supplierName, supplierData) => {
+export const addSupplier = async (supplierData: joiUpdateSupplier) => {
+    return await Supplier.create(supplierData);
+};
+
+export const updateSupplier = async (supplierName: string, supplierData: joiUpdateSupplier) => {
     return await Supplier.findOneAndUpdate(
         { name: supplierName },
         { $set: supplierData },
         { returnDocument: "after" }
-    ).orFail(new AppError(`Supplier ${supplierName} not found`, 400));
+    ).orFail(new AppError(`Supplier ${supplierName} not found`, 404));
 };
 
-export const removeSupplier = async (supplierName) => {
+export const removeSupplier = async (supplierName: string) => {
     return await Supplier.findOneAndDelete({ name: supplierName }).orFail(
-        new AppError(`Supplier ${supplierName} not found`, 400)
+        new AppError(`Supplier ${supplierName} not found`, 404)
     );
 };
 
-export const addItemToSupplier = async (supplierName, itemData) => {
-    return await Supplier.findOneAndUpdate({ name: supplierName }, { $push: { items: itemData } });
+export const addItemToSupplier = async (supplierName: string, itemData: joiSupplierItem) => {
+    return await Supplier.findOneAndUpdate(
+        {
+            name: supplierName,
+            "items.itemName": {
+                $not: { $regex: new RegExp(`^${itemData.itemName.trim()}$`, "i") },
+            },
+        },
+        { $push: { items: itemData } },
+        { returnDocument: "after", runValidators: true }
+    );
 };
 
-export const updateSupplierItem = async (supplierName, itemName, itemData) => {
-    const updateFields = Object.fromEntries(
-        Object.entries(itemData).map(([key, value]) => [
-            key.startsWith("items.$.") ? key : `items.$.${key.replace(/^items\./, "")}`,
-            value,
-        ])
-    );
-
+export const updateSupplierItem = async (supplierName: string, itemName: string, itemData: joiUpdateSupplierItem) => {
     return await Supplier.findOneAndUpdate(
         { name: supplierName, "items.itemName": itemName },
-        { $set: updateFields },
+        { $set: itemData },
         { returnDocument: "after" }
-    ).orFail(new AppError(`Item ${itemName} not found for supplier ${supplierName}`, 400));
+    );
 };
 
-export const removeSupplierItem = async (supplierName, itemName) => {
+export const removeSupplierItem = async (supplierName: string, itemName: string) => {
     return await Supplier.findOneAndUpdate(
         { name: supplierName, "items.itemName": itemName },
         { $pull: { items: { itemName: itemName } } }
-    ).orFail(new AppError(`Item ${itemName} not found for supplier ${supplierName}`, 400));
+    ).orFail(new AppError(`Item ${itemName} not found for supplier ${supplierName}`, 404));
 };

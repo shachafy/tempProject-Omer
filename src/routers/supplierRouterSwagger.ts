@@ -18,22 +18,6 @@
  *                 type: string
  *                 minLength: 3
  *                 example: inc and co.
- *               items:
- *                 type: array
- *                 default: []
- *                 items:
- *                   type: object
- *                   required:
- *                     - itemName
- *                     - supplierPrice
- *                   properties:
- *                     itemName:
- *                       type: string
- *                       example: Steel Bolts
- *                     supplierPrice:
- *                       type: number
- *                       minimum: 0
- *                       example: 12.5
  *     responses:
  *       200:
  *         description: A JSON object of created supplier.
@@ -50,18 +34,7 @@
  *                   example: inc and co.
  *                 items:
  *                   type: array
- *                   items:
- *                     type: object
- *                     properties:
- *                       _id:
- *                         type: string
- *                         example: 65a8f1b2c9e77b4f1a2d3e50
- *                       itemName:
- *                         type: string
- *                         example: Steel Bolts
- *                       supplierPrice:
- *                         type: number
- *                         example: 12.5
+ *                   example: []
  */
 
 /**

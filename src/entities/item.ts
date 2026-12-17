@@ -1,5 +1,12 @@
+import "@boostpack/joi-extract-type";
+import Joi from "joi";
+import initJoigoose from "joigoose";
 import mongoose from "mongoose";
 const { Schema } = mongoose;
+
+const Joigoose = initJoigoose(mongoose);
+
+const joiItemSchema = Joi.object({});
 
 const itemSchema = new Schema(
     {
