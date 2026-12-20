@@ -2,8 +2,6 @@ import "@boostpack/joi-extract-type";
 import Joi from "joi";
 import initJoigoose from "joigoose";
 import mongoose from "mongoose";
-import { AppError } from "../helpers/errorHandler";
-import { Item } from "./item";
 
 const Joigoose = initJoigoose(mongoose);
 
@@ -53,11 +51,9 @@ const supplierSchema = new mongoose.Schema(Joigoose.convert(joiSupplierSchema), 
 });
 
 supplierSchema.post("findOneAndDelete", async function (doc) {
-    if (doc) {
-        await Item.deleteMany({ supplierID: doc._id }).exec();
-    } else {
-        throw new AppError("Supplier not found", 404);
-    }
+    if (!doc || !doc.items?.length) return;
+    const itemIds = doc.items.map((item: any) => item._id);
+    await mongoose.model("Item").deleteMany({ supplierItem: { $in: itemIds } });
 });
 
 export type joiUpdateSupplierItem = Joi.extractType<typeof joiUpdateSupplierItemSchema>;

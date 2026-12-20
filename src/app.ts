@@ -3,9 +3,9 @@ import express from "express";
 import mongoose from "mongoose";
 import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
-import itemRouter from "./routers/itemRouter.js";
-import orderRouter from "./routers/orderRouter.js";
-import supplierRouter from "./routers/supplierRouter.js";
+import itemRouter from "./routers/itemRouter";
+import orderRouter from "./routers/orderRouter";
+import supplierRouter from "./routers/supplierRouter";
 
 try {
     await mongoose.connect(`${process.env.ADDRESS}`);

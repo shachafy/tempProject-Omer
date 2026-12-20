@@ -186,7 +186,7 @@
  *             properties:
  *               itemName:
  *                 type: string
- *                 example: productX
+ *                 example: ProductX
  *               supplierPrice:
  *                 type: number
  *                 minimum: 0
@@ -215,7 +215,7 @@
  *                         example: 65a8f1b2c9e77b4f1a2d3e50
  *                       itemName:
  *                         type: string
- *                         example: productX
+ *                         example: ProductX
  *                       supplierPrice:
  *                         type: number
  *                         example: 300
@@ -243,7 +243,7 @@
  *         schema:
  *           type: string
  *         description: The name of the supplier item to delete.
- *         example: productX
+ *         example: ProductX
  *     requestBody:
  *       required: true
  *       content:
@@ -256,7 +256,7 @@
  *             properties:
  *               itemName:
  *                 type: string
- *                 example: productX
+ *                 example: ProductX
  *               supplierPrice:
  *                 type: number
  *                 minimum: 0
@@ -285,7 +285,7 @@
  *                         example: 65a8f1b2c9e77b4f1a2d3e50
  *                       itemName:
  *                         type: string
- *                         example: productX
+ *                         example: ProductX
  *                       supplierPrice:
  *                         type: number
  *                         example: 300
@@ -313,7 +313,7 @@
  *         schema:
  *           type: string
  *         description: The name of the supplier item to delete.
- *         example: productX
+ *         example: ProductX
  *     responses:
  *       200:
  *         description: A JSON object of the updated supplier after item deletion.

@@ -1,4 +1,4 @@
-import { sendError } from "../helpers/errorHandler.js";
+import { sendError } from "../helpers/errorHandler";
 import {
     addItemToSupplier as addItemToSupplierService,
     addSupplier as addSupplierService,
@@ -6,7 +6,7 @@ import {
     removeSupplier as removeSupplierService,
     updateSupplierItem as updateSupplierItemService,
     updateSupplier as updateSupplierService,
-} from "../services/supplierService.js";
+} from "../services/supplierService";
 
 export const addSupplier = async (req, res) => {
     try {

@@ -1,5 +1,6 @@
-import { joiSupplierItem, joiUpdateSupplier, joiUpdateSupplierItem } from "../entities/supplier.js";
-import { AppError } from "../helpers/errorHandler.js";
+import { joiSupplierItem, joiUpdateSupplier, joiUpdateSupplierItem } from "../entities/supplier";
+import { AppError } from "../helpers/errorHandler";
+import { removeItem as removeItemRepository, updateItemPrice } from "../repositories/itemRepository";
 import {
     addItemToSupplier as addItemToSupplierRepository,
     addSupplier as addSupplierRepository,
@@ -9,7 +10,7 @@ import {
     removeSupplier as removeSupplierRepository,
     updateSupplierItem as updateSupplierItemRepository,
     updateSupplier as updateSupplierRepository,
-} from "../repositories/supplierRepository.js";
+} from "../repositories/supplierRepository";
 
 export const getSupplierByName = async (name: string) => {
     return await findSupplierByName(name);
@@ -51,9 +52,11 @@ export const updateSupplierItem = async (supplierName: string, itemName: string,
         ])
     );
     if (itemData.itemName) {
-        const supplierItem = await findSupplierItemByName(supplierName, itemData.itemName);
-        if (supplierItem) {
-            throw new AppError(`Item ${itemData.itemName} already exists for supplier "${supplierName}`, 409);
+        if (itemData.itemName !== itemName) {
+            const supplierItem = await findSupplierItemByName(supplierName, itemData.itemName);
+            if (supplierItem) {
+                throw new AppError(`Item ${itemData.itemName} already exists for supplier "${supplierName}`, 409);
+            }
         }
     }
     const updatedSupplier = await updateSupplierItemRepository(supplierName, itemName, updateFields);
@@ -65,9 +68,20 @@ export const updateSupplierItem = async (supplierName: string, itemName: string,
         }
         throw new AppError(`Item ${itemName} not found`, 404);
     }
+    const updatedSupplierItem = updatedSupplier.items.find((item) => item.itemName === itemName);
+    if (itemData.supplierPrice) {
+        await updateItemPrice(updatedSupplierItem);
+    }
     return updatedSupplier;
 };
 
 export const removeSupplierItem = async (supplierName: string, itemName: string) => {
-    return await removeSupplierItemRepository(supplierName, itemName);
+    const supplier = await removeSupplierItemRepository(supplierName, itemName);
+    const removedItem = supplier.items.find((item) => item.itemName === itemName);
+
+    if (removedItem?._id) {
+        await removeItemRepository(removedItem._id);
+    }
+
+    return supplier;
 };

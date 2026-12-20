@@ -140,7 +140,7 @@
  *         schema:
  *           type: string
  *         description: The name of the supplier item to delete.
- *         example: productX
+ *         example: ProductX
  *     responses:
  *       200:
  *         description: A JSON object of updated supplier.

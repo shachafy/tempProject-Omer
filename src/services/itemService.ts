@@ -12,6 +12,9 @@ export const addItem = async (itemData: joiCreateItem) => {
     if (!supplierItem) {
         throw new AppError(`${itemData.itemName} from supplier ${itemData.supplierName} does not exist`, 404);
     }
+    if (itemData.price < supplierItem.supplierPrice * 1.3) {
+        throw new AppError(`Price must be at least 30% higer then the supplier price`, 400);
+    }
     return await addItemRepository({
         supplierItem: supplierItem._id,
         category: itemData.category,
@@ -24,6 +27,11 @@ export const updateItem = async (itemData: joiUpdateItemReq) => {
     const supplierItem = await findSupplierItemByName(itemData.supplierName, itemData.itemName);
     if (!supplierItem) {
         throw new AppError(`${itemData.itemName} from supplier ${itemData.supplierName} does not exist`, 404);
+    }
+    if (itemData.price) {
+        if (itemData.price < supplierItem.supplierPrice * 1.3) {
+            throw new AppError(`Price must be at least 30% higer then the supplier price`, 400);
+        }
     }
     console.log({
         ...(itemData.category !== undefined && { category: itemData.category }),

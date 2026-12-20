@@ -19,3 +19,19 @@ export const updateItem = async (supplierItem: string, itemData: joiUpdateItem) 
 export const removeItem = async (supplierItem: string) => {
     return await Items.findOneAndDelete({ supplierItem: supplierItem });
 };
+
+export const updateItemPrice = async (supplierItem) => {
+    await Items.findOneAndUpdate(
+        {
+            supplierItem: supplierItem._id,
+            price: { $lt: supplierItem.supplierPrice },
+        },
+        {
+            $set: { price: supplierItem.supplierPrice * 1.3 },
+        },
+        {
+            returnDocument: "after",
+            runValidators: true,
+        }
+    );
+};
