@@ -1,6 +1,6 @@
 import { Item as Items, joiItem, joiUpdateItem } from "../entities/item";
 
-export const findItemByName = async (supplierItem: string) => {
+export const findItemBySupplierItemId = async (supplierItem: string) => {
     return await Items.findOne({ supplierItem: supplierItem });
 };
 
