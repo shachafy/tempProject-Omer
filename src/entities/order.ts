@@ -54,9 +54,10 @@ export const joiOrderItemSchema = Joi.object({
     category: Joi.string().min(3).required(),
     supplierPrice: Joi.number().min(1).required(),
     shopPrice: Joi.number().min(1).required(),
+    netProfit: Joi.number().required(),
     availableStock: Joi.number().required(),
     amount: Joi.number().min(1).required(),
-});
+}).required();
 
 export const joiOrderSchema = Joi.object({
     address: Joi.string().required(),
@@ -65,6 +66,7 @@ export const joiOrderSchema = Joi.object({
         .items(joiOrderItemSchema)
         .min(1)
         .max(10)
+        .required()
         .meta({
             _mongoose: {
                 validate: [

@@ -38,6 +38,7 @@ export const addOrder = async (order: joiAddOrder) => {
             category: shopItem.category,
             supplierPrice: supplierItem.supplierPrice,
             shopPrice: shopItem.price,
+            netProfit: (shopItem.price - supplierItem.supplierPrice) * item.amount,
             availableStock: shopItem.stock,
             amount: item.amount,
         });
