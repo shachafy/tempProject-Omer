@@ -87,6 +87,61 @@
  *                       amount:
  *                         type: number
  *                         example: 5
- *       400:
- *         description: Validation error in the request body.
+ */
+
+/**
+ * @openapi
+ * /order/stats/monthly-revenue:
+ *   get:
+ *     summary: Get the monthly revenue of the store.
+ *     tags:
+ *       - Orders
+ *     responses:
+ *       200:
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 totalRevenue:
+ *                   type: number
+ *                   example: 14250.50
+ */
+
+/**
+ * @openapi
+ * /order/stats/weekly-category:
+ *   get:
+ *     summary: Get the weekly most profitable category.
+ *     tags:
+ *       - Orders
+ *     responses:
+ *       200:
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 category:
+ *                   type: string
+ *                   example: "foods"
+ */
+
+/**
+ * @openapi
+ * /order/stats/daily-item:
+ *   get:
+ *     summary: Get the daily most profitable item.
+ *     tags:
+ *       - Orders
+ *     responses:
+ *       200:
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 itemName:
+ *                   type: string
+ *                   example: "ProductX"
  */

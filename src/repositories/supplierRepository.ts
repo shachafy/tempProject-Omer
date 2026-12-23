@@ -10,6 +10,11 @@ export const findSupplierItemByName = async (supplierName: string, itemName: str
     return supplier?.items[0] || null;
 };
 
+export async function findSupplierItemById(itemId: string) {
+    const supplier = await Supplier.findOne({ "items._id": itemId }, { "items.$": 1 }).lean();
+    return supplier?.items?.[0] ?? null;
+}
+
 export const addSupplier = async (supplierData: joiUpdateSupplier) => {
     return await Supplier.create(supplierData);
 };

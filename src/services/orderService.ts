@@ -1,8 +1,13 @@
 import { joiAddOrder, joiOrderItem } from "../entities/order";
 import { AppError } from "../helpers/errorHandler";
 import { findItemBySupplierItemId } from "../repositories/itemRepository";
-import { addOrder as addOrderRepository } from "../repositories/orderRepository";
-import { findSupplierByName } from "../repositories/supplierRepository";
+import {
+    addOrder as addOrderRepository,
+    getDailyItem as getDailyItemRepository,
+    getMonthlyRevenue as getMonthlyRevenueRepository,
+    getWeeklyCategory as getWeeklyCategoryRepository,
+} from "../repositories/orderRepository";
+import { findSupplierByName, findSupplierItemById } from "../repositories/supplierRepository";
 
 export const addOrder = async (order: joiAddOrder) => {
     let detailedOrder = {
@@ -44,4 +49,24 @@ export const addOrder = async (order: joiAddOrder) => {
         });
     }
     return await addOrderRepository(detailedOrder);
+};
+
+export const getMonthlyRevenue = async () => {
+    return await getMonthlyRevenueRepository();
+};
+
+export const getWeeklyCategory = async () => {
+    return await getWeeklyCategoryRepository();
+};
+
+export const getDailyItem = async () => {
+    const item = await getDailyItemRepository();
+    if (item?._id) {
+        const supplierItem = await findSupplierItemById(item._id);
+        if (supplierItem?.itemName) {
+            return { itemName: supplierItem.itemName };
+        }
+        return;
+    }
+    return;
 };
